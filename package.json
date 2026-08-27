@@ -6,7 +6,8 @@
         "watch": "mix watch",
         "watch-poll": "mix watch -- --watch-options-poll=1000",
         "hot": "mix watch --hot",
-        "production": "mix --production"
+        "production": "mix --production && npm run precompress",
+        "precompress": "node resources/scripts/precompress.mjs"
     },
     "devDependencies": {
         "acorn": "^8.7.1",
