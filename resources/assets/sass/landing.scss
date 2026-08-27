@@ -1,20 +1,7 @@
 // Landing Page bundle
 
 @import "fonts";
-@import "lib/fontawesome";
-
-// The landing pages only paint a handful of icons, so override the icon
-// font with a small subset instead of the full set. Regenerate with:
-// python3 -m fontTools.subset public/fonts/fa-regular-400.woff2 \
-//   --unicodes=U+F058,U+F057,U+F053,U+F078,U+F890,U+F03A,U+F05A,U+F071,U+F017 \
-//   --flavor=woff2 --output-file=public/fonts/fa-regular-400-landing.woff2
-@font-face {
-	font-family: 'Font Awesome 5 Free';
-	font-style: normal;
-	font-weight: 400;
-	font-display: block;
-	src: url("/fonts/fa-regular-400-landing.woff2") format("woff2");
-}
+@import "lib/fontawesome-landing";
 @import "lib/inter";
 @import "lib/manrope";
 @import 'variables';
