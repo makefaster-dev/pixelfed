@@ -249,36 +249,25 @@ const store = new Vuex.Store({
 	},
 });
 
-let i18nMessages = {
-	en: require('./i18n/en.json'),
-	ar: require('./i18n/ar.json'),
-	ca: require('./i18n/ca.json'),
-	de: require('./i18n/de.json'),
-	el: require('./i18n/el.json'),
-	es: require('./i18n/es.json'),
-	eu: require('./i18n/eu.json'),
-	fr: require('./i18n/fr.json'),
-	he: require('./i18n/he.json'),
-	gd: require('./i18n/gd.json'),
-	gl: require('./i18n/gl.json'),
-	id: require('./i18n/id.json'),
-	it: require('./i18n/it.json'),
-	ja: require('./i18n/ja.json'),
-	nl: require('./i18n/nl.json'),
-	pl: require('./i18n/pl.json'),
-	pt: require('./i18n/pt.json'),
-	ru: require('./i18n/ru.json'),
-	uk: require('./i18n/uk.json'),
-	vi: require('./i18n/vi.json'),
-};
-
 let locale = document.querySelector('html').getAttribute('lang');
 
+// Only bundle the fallback locale; the active locale is fetched on demand
+// so visitors do not download translations for every language.
 const i18n = new VueI18n({
   locale: locale, // set locale
   fallbackLocale: 'en',
-  messages: i18nMessages
+  messages: {
+    en: require('./i18n/en.json')
+  }
 });
+
+if (locale && locale !== 'en') {
+	import(/* webpackChunkName: "landing.i18n.[request]" */ `./i18n/${locale}.json`)
+		.then(messages => {
+			i18n.setLocaleMessage(locale, messages.default || messages);
+		})
+		.catch(() => {});
+}
 
 sync(store, router);
 
