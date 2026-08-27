@@ -58,7 +58,7 @@ class LandingService
             'version' => config('pixelfed.version'),
             'logo' => config('app.logo'),
             'about' => [
-                'banner_image' => config_cache('app.banner_image') ?? url('/storage/headers/default.jpg'),
+                'banner_image' => config_cache('app.banner_image') ?? url('/storage/headers/default.webp'),
                 'short_description' => config_cache('app.short_description'),
                 'description' => config_cache('app.description'),
             ],

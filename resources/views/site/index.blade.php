@@ -31,7 +31,7 @@
 	<link rel="icon" type="image/png" href="{{url('/img/favicon.png')}}">
 	<link rel="apple-touch-icon" type="image/png" href="{{url('/img/favicon.png')}}">
 	<link href="{{ mix('css/landing.css') }}" rel="stylesheet">
-	<link rel="preload" as="image" href="{{ url('/_landing/bg.jpg')}}" />
+	<link rel="preload" as="image" href="{{ url('/_landing/bg.webp')}}" />
 	<script type="text/javascript">
 		window.pfl = {!! App\Services\LandingService::get() !!}
 	</script>

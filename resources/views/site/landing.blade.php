@@ -33,7 +33,7 @@
 	     it is small after pruning, and inlining removes a render-blocking
 	     round trip on first visit. --}}
 	<style>{!! \Illuminate\Support\Facades\File::get(public_path('css/landing-static.css')) !!}</style>
-	<link rel="preload" as="image" href="{{ url('/_landing/bg.jpg')}}" />
+	<link rel="preload" as="image" href="{{ url('/_landing/bg.webp')}}" />
 </head>
 	<body>
 		<main id="content">
