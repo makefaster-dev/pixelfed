@@ -29,9 +29,10 @@
 	<link rel="manifest" href="{{url('/manifest.json')}}" />
 	<link rel="icon" type="image/png" href="{{url('/img/favicon.png')}}">
 	<link rel="apple-touch-icon" type="image/png" href="{{url('/img/favicon.png')}}">
-	{{-- Inline the landing stylesheet: it is small after pruning, and
-	     inlining removes a render-blocking round trip on first visit. --}}
-	<style>{!! \Illuminate\Support\Facades\File::get(public_path('css/landing.css')) !!}</style>
+	{{-- Inline the purged landing stylesheet (see purgecss.landing.config.js):
+	     it is small after pruning, and inlining removes a render-blocking
+	     round trip on first visit. --}}
+	<style>{!! \Illuminate\Support\Facades\File::get(public_path('css/landing-static.css')) !!}</style>
 	<link rel="preload" as="image" href="{{ url('/_landing/bg.jpg')}}" />
 </head>
 	<body>

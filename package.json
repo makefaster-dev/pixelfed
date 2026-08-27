@@ -6,7 +6,8 @@
         "watch": "mix watch",
         "watch-poll": "mix watch -- --watch-options-poll=1000",
         "hot": "mix watch --hot",
-        "production": "mix --production && npm run precompress",
+        "production": "mix --production && npm run purge-landing && npm run precompress",
+        "purge-landing": "purgecss --config purgecss.landing.config.js",
         "precompress": "node resources/scripts/precompress.mjs"
     },
     "devDependencies": {
@@ -20,6 +21,7 @@
         "laravel-mix-make-file-hash": "^2.2.0",
         "lodash": "^4.17.21",
         "popper.js": "^1.16.1",
+        "purgecss": "^8.0.0",
         "pusher-js": "^7.1.1-beta",
         "resolve-url-loader": "^5.0.0",
         "sass": "^1.52.1",
