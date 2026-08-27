@@ -15,7 +15,6 @@ window.pftxt = require('twitter-text');
 import 'vue-blurhash/dist/vue-blurhash.css'
 window.filesize = require('filesize');
 import swal from 'sweetalert';
-window._ = require('lodash');
 window.Popper = require('popper.js').default;
 window.pixelfed = window.pixelfed || {};
 window.$ = window.jQuery = require('jquery');

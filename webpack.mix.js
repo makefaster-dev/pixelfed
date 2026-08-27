@@ -60,7 +60,6 @@ mix.extract([
     'vue-i18n',
     'jquery',
     'axios',
-    'lodash',
     'popper.js',
     'bootstrap',
     'bootstrap-vue',
