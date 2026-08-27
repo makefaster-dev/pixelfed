@@ -28,7 +28,8 @@ class SiteController extends Controller
 
     public function homeGuest()
     {
-        return view('site.index');
+        return response(view('site.index'))
+            ->header('Cache-Control', 'private, max-age=120');
     }
 
     public function homeTimeline(Request $request)
