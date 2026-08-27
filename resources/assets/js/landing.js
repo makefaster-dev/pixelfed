@@ -48,27 +48,27 @@ Vue.use(VueTimeago, {
 
 Vue.component(
 	'photo-presenter',
-	require('./../components/presenter/PhotoPresenter.vue').default
+	() => import(/* webpackChunkName: "landing.presenters" */ './../components/presenter/PhotoPresenter.vue')
 );
 
 Vue.component(
 	'video-presenter',
-	require('./../components/presenter/VideoPresenter.vue').default
+	() => import(/* webpackChunkName: "landing.presenters" */ './../components/presenter/VideoPresenter.vue')
 );
 
 Vue.component(
 	'photo-album-presenter',
-	require('./../components/presenter/PhotoAlbumPresenter.vue').default
+	() => import(/* webpackChunkName: "landing.presenters" */ './../components/presenter/PhotoAlbumPresenter.vue')
 );
 
 Vue.component(
 	'video-album-presenter',
-	require('./../components/presenter/VideoAlbumPresenter.vue').default
+	() => import(/* webpackChunkName: "landing.presenters" */ './../components/presenter/VideoAlbumPresenter.vue')
 );
 
 Vue.component(
 	'mixed-album-presenter',
-	require('./../components/presenter/MixedAlbumPresenter.vue').default
+	() => import(/* webpackChunkName: "landing.presenters" */ './../components/presenter/MixedAlbumPresenter.vue')
 );
 
 Vue.component(
@@ -82,9 +82,6 @@ Vue.component(
 );
 
 import IndexComponent from "./../components/landing/Index.vue";
-import DirectoryComponent from "./../components/landing/Directory.vue";
-import ExploreComponent from "./../components/landing/Explore.vue";
-import NotFoundComponent from "./../components/landing/NotFound.vue";
 
 const router = new VueRouter({
 	mode: "history",
@@ -98,15 +95,15 @@ const router = new VueRouter({
 		},
 		{
 			path: "/web/directory",
-			component: DirectoryComponent
+			component: () => import(/* webpackChunkName: "landing.directory" */ "./../components/landing/Directory.vue")
 		},
 		{
 			path: "/web/explore",
-			component: ExploreComponent
+			component: () => import(/* webpackChunkName: "landing.explore" */ "./../components/landing/Explore.vue")
 		},
 		{
 			path: "/*",
-			component: NotFoundComponent,
+			component: () => import(/* webpackChunkName: "landing.notfound" */ "./../components/landing/NotFound.vue"),
 			props: true
 		},
 	],
