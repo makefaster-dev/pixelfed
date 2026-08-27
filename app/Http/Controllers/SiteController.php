@@ -28,7 +28,34 @@ class SiteController extends Controller
 
     public function homeGuest()
     {
-        return view('site.index');
+        $landing = \App\Services\LandingService::get(false);
+
+        $formatCount = function ($val) {
+            if (! $val) {
+                return 0;
+            }
+            if ($val >= 1000000) {
+                return round($val / 1000000, $val >= 10000000 ? 0 : 1).'M';
+            }
+            if ($val >= 1000) {
+                return round($val / 1000, $val >= 10000 ? 0 : 1).'K';
+            }
+
+            return number_format($val);
+        };
+
+        $formatBytes = function ($bytes) {
+            $units = ['B', 'KB', 'MB', 'GB', 'TB'];
+            $i = $bytes > 0 ? min((int) floor(log($bytes, 1024)), count($units) - 1) : 0;
+
+            return ceil($bytes / (1024 ** $i)).' '.$units[$i];
+        };
+
+        return response(view('site.landing', [
+            'landing' => $landing,
+            'formatCount' => $formatCount,
+            'formatBytes' => $formatBytes,
+        ]))->header('Cache-Control', 'private, max-age=120');
     }
 
     public function homeTimeline(Request $request)

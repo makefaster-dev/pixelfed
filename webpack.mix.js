@@ -48,7 +48,22 @@ mix.js('resources/assets/js/app.js', 'public/js')
 .js('resources/assets/js/settings.js', 'public/js')
 .vue({ version: 2 });
 
-mix.extract();
+// Extract only the core libraries shared across page entries. Heavy,
+// page-specific libraries (media players, chart/zip/editor libs) stay in
+// the entries that import them instead of bloating the shared vendor
+// bundle every page must download.
+mix.extract([
+    'vue',
+    'vue-router',
+    'vuex',
+    'vuex-router-sync',
+    'vue-i18n',
+    'jquery',
+    'axios',
+    'popper.js',
+    'bootstrap',
+    'bootstrap-vue',
+]);
 mix.version();
 
 const TerserPlugin = require('terser-webpack-plugin');
